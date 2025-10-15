@@ -34,17 +34,13 @@ def regionaliza(uf):
 
 # Anonimização de Telefone
 def anonimiza_telefone(df_anonimizado):
-    regex = r'\([0-9]{2}\)'
-
     df_anonimizado['telefone'] = df_anonimizado['telefone'].apply (
-        lambda x: search(regex, x).group()
+        lambda x: f'{x[:4]} XXXXX-XXXX'
     )
 
 def anonimiza_telefone_empregado(df_anonimizado):
-    regex = r'\(([0-9]{2})\).[0-9]{4,5}-[0-9]{4}'
-
     df_anonimizado['telefone_empregado'] = df_anonimizado['telefone_empregado'].apply (
-        lambda x: f'({search(regex, x).group(1)}) XXXXX-XXXX'
+        lambda x: f'{x[:4]} XXXXX-XXXX'
     )
 
 # Anonimizando Email
