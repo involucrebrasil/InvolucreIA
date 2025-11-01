@@ -1,22 +1,24 @@
 # Fazendo importações
-from re import search
 from hashlib import sha256
 from random import sample, shuffle, choice, randint
 
 # Pega três letras aleatórias do nome
 def embaralhar(nome):
     if len(nome) < 3:
-        return nome
+        return shuffle(nome)
+    
     letras = sample(list(nome.replace(' ', '')), 3)
     shuffle(letras)
     
     return ''.join(letras) # Transforma lista em string
+
 # Gerando ruas
 def gerar_rua():
     letra = choice('ABCDEFGHIJKLMONPQRSTUVWXYZ')
     numero = randint(1, 99)
     
     return f'Rua {letra}{numero}'
+
 # Generalizando UF
 def regionaliza(uf):
     match uf:
@@ -35,12 +37,12 @@ def regionaliza(uf):
 # Anonimização de Telefone
 def anonimiza_telefone(df_anonimizado):
     df_anonimizado['telefone'] = df_anonimizado['telefone'].apply (
-        lambda x: f'{x[:4]} XXXXX-XXXX'
+        lambda x: f'{x[:4]} XXXXX-XXXX' # Captura somente DDD
     )
 
 def anonimiza_telefone_empregado(df_anonimizado):
     df_anonimizado['telefone_empregado'] = df_anonimizado['telefone_empregado'].apply (
-        lambda x: f'{x[:4]} XXXXX-XXXX'
+        lambda x: f'{x[:4]} XXXXX-XXXX' # Captura somente DDD
     )
 
 # Anonimizando Email
@@ -51,6 +53,7 @@ def anonimiza_email(df_anonimizado):
 
 # Generalização de CEP
 def generaliza_cep(df_anonimizado):
+    # Captura somente três primeiros caracteres (região, sub-região e setor)
     df_anonimizado['cep'] = df_anonimizado['cep'].str[:3]
 
 # Generalização de UF
