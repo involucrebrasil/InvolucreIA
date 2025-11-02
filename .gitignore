@@ -40,3 +40,6 @@ src/main/resources/sql/__diagrama.png
 src/main/java/todo.java
 python/
 src/main/resources/sql/db_involucre/dataload/administrador.sql
+
+*.txt
+*.zip

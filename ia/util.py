@@ -5,7 +5,7 @@ from random import sample, shuffle, choice, randint
 # Pega três letras aleatórias do nome
 def embaralhar(nome):
     if len(nome) < 3:
-        return shuffle(nome)
+        return nome
     
     letras = sample(list(nome.replace(' ', '')), 3)
     shuffle(letras)
